@@ -22,7 +22,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:13.4.0-ubuntu
+    image: grafana/grafana:13.4.1-ubuntu
     # no published ports: only reachable through caddy
     networks:
       - frontnet
@@ -56,7 +56,7 @@ services:
   # one-shot job: creates/updates the viewer user (GRAFANA_VIEWER_USER in .env)
   grafana-users:
     # same image as grafana (kept as literal tag so that update bots bump both)
-    image: grafana/grafana:13.4.0-ubuntu
+    image: grafana/grafana:13.4.1-ubuntu
     entrypoint: ["bash", "/grafana-users.sh"]
     networks:
       - frontnet
